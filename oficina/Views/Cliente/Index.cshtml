@@ -1,0 +1,19 @@
+@model List<Oficina.Core.Cliente>
+    <h2>Clientes</h2>
+    <a href="/Cliente/Create">Novo</a>
+    <table>
+        <tr><th>Id</th><th>Nome</th><th>CPF/CNPJ</th><th>Ações</th></tr>
+        @foreach (var c in Model){
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Nome</td>
+            <td>@c.CpfCnpj</td>
+            <td>
+                <a href="/Cliente/Edit/@c.Id">Editar</a>
+                <form method="post" action="/Cliente/Delete/@c.Id" style="display:inline">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+}
+    </table>

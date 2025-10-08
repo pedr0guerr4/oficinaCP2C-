@@ -1,0 +1,16 @@
+@model List<Oficina.Core.Produto>
+<h2>Produtos</h2>
+<a href="/Produto/Create">Novo</a>
+<table>
+<tr><th>Id</th><th>Nome</th><th>SKU</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr>
+@foreach (var p in Model){
+<tr>
+ <td>@p.Id</td><td>@p.Nome</td><td>@p.Sku</td><td>@p.Preco</td><td>@p.Estoque</td>
+ <td>
+   <a href="/Produto/Edit/@p.Id">Editar</a>
+   <form method="post" action="/Produto/Delete/@p.Id" style="display:inline">
+     <button type="submit">Excluir</button>
+   </form>
+ </td>
+</tr>}
+</table>
